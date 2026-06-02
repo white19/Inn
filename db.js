@@ -1,11 +1,11 @@
 const { Client } = require("pg");
+require("dotenv").config();
 
 const client = new Client({
-    host: "host.docker.internal",
-    port: 5432,
-    database: "chatdb",
-    user: "postgres",
-    password: "123456",
+    host: process.env.DB_HOST,
+    port: Number(process.env.DB_PORT),
+    database: process.env.DB_NAME,
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
 });
-// You should set the environment variables for the database connection in a real application
 module.exports = client;

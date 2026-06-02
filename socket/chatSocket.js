@@ -49,6 +49,20 @@ function setupChatSocket(io, db, dialogues, logger) {
         });
         // 接收聊天訊息
         socket.on("chat message", async (msg) => {
+            if (!socket.username || !socket.room) {
+                return;
+            }
+            if (typeof msg !== "string") return;
+
+            msg = msg.trim();
+
+            if (!msg || msg.length > 500) {
+                socket.emit("chat message", {
+                    username: "系統",
+                    msg: "訊息不可為空，且最多 500 字"
+                });
+                return;
+            }
             try {
                 const savedMessage = await saveMessage(
                     db,
@@ -84,6 +98,7 @@ function setupChatSocket(io, db, dialogues, logger) {
             logger(`${username} 結完帳，離開了客棧`);
 
             if (username && room) {
+                // 正常結帳離開，只通知所在房間的客人
                 io.to(room).emit("chat message", {
                     username: "掌櫃",
                     msg: dialogues.userLogout(username)
@@ -95,6 +110,7 @@ function setupChatSocket(io, db, dialogues, logger) {
 
             if (!socket.isLogout) {
                 logger(`${socket.username} 沒付錢就跳窗跑了！`);
+                // 異常斷線視為跳窗跑路，掌櫃會全客棧廣播
                 io.emit("chat message", {
                     username: "掌櫃",
                     msg: dialogues.userDisconnect(socket.username)

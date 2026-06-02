@@ -1,1 +1,1 @@
-docker run -p 3000:3000 chat-server
+docker run --env-file .env -p 3000:3000 chat-server

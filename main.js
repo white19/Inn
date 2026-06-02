@@ -1,3 +1,5 @@
+require("dotenv").config();
+
 const express = require("express");
 const http = require("http");
 const { Server } = require("socket.io");
@@ -7,9 +9,12 @@ const setupChatSocket = require("./socket/chatSocket");
 const dialogues = require("./dialogues");
 const logger = require("./services/log");
 
+
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
+const PORT = process.env.PORT || 3000;
+
 
 app.use(express.static("public"));
 
@@ -21,8 +26,8 @@ async function startServer() {
 
         setupChatSocket(io, db, dialogues, logger);
 
-        server.listen(3000, () => {
-            logger("Server running on 3000...");
+        server.listen(PORT, () => {
+            logger(`Server running on port ${PORT}...`);
         });
     } catch (err) {
         console.error("啟動失敗", err);
