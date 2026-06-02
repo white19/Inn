@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Chat Room</title>
+</head>
+
+<body>
+    <div id="loginArea">
+        <input id="username" type="text" placeholder="請輸入暱稱">
+        <button id="loginButton">進入客棧</button>
+    </div>
+
+    <div id="chatArea" style="display: none;">
+        <h2 id="welcomeText"></h2>
+        <h3>選擇房間</h3>
+        <select id="roomSelect">
+            <option>大廳</option>
+            <option>天字一號房</option>
+            <option>天字二號房</option>
+            <option>地字一號房</option>
+            <option>地字二號房</option>
+            <option>柴房</option>
+        </select>
+        <ul id="messages"></ul>
+
+        <input id="messageInput" type="text">
+        <button id="sendButton">送出訊息</button>
+        <button id="logoutButton">離開客棧</button>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script src="/js/app.js"></script>
+
+</body>
+
+</html>
